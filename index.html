@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b0c">
+<title>BLASED — GTA VI Easter Egg Hunter</title>
+<style>
+:root{--bg:#090b0c;--panel:#111719;--panel2:#182124;--line:#2b383b;--text:#edf2ed;--muted:#9aa8a5;--lime:#c8f169;--cyan:#70d9d1;--red:#ff6b63}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#253b34 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
+header{padding:28px clamp(18px,5vw,70px) 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.brand{font-weight:950;letter-spacing:5px;font-size:clamp(25px,4vw,42px)}.brand span{color:var(--lime)}.sub{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:5px}
+.pill{border:1px solid #53635b;padding:9px 13px;border-radius:4px;color:var(--lime);font-size:11px;letter-spacing:1.5px}
+.hero{padding:30px clamp(18px,5vw,70px) 24px}.eyebrow{color:var(--lime);font-size:11px;letter-spacing:3px;font-weight:800}.hero h1{font-size:clamp(30px,5vw,58px);line-height:.98;margin:12px 0}.hero p{color:var(--muted);max-width:720px;line-height:1.6}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.stat{background:var(--panel);border:1px solid var(--line);padding:12px 16px;min-width:120px}.stat strong{display:block;font-size:22px;color:var(--lime)}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+main{padding:0 clamp(18px,5vw,70px) 50px}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.7fr);gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.panelhead h2{margin:0;font-size:14px;letter-spacing:1.5px}.panelhead small{color:var(--muted)}
+.mapframe{height:570px;background:#0d1414;position:relative}.mapframe iframe{width:100%;height:100%;border:0;background:#111}.mapfallback{display:none;position:absolute;inset:0;padding:30px;text-align:center;align-content:center;background:linear-gradient(140deg,#172421,#0c1011)}
+.mapfallback p{color:var(--muted);line-height:1.6}.btn{display:inline-block;background:var(--lime);color:#10150d;padding:11px 15px;text-decoration:none;font-size:11px;font-weight:900;letter-spacing:1px;border:0;border-radius:3px;cursor:pointer}
+.mapnote{padding:12px 16px;color:var(--muted);font-size:11px;border-top:1px solid var(--line);line-height:1.5}
+.tools{padding:14px;border-bottom:1px solid var(--line);display:grid;gap:9px}.tools input,.tools select{width:100%;background:#0b1011;color:var(--text);border:1px solid var(--line);padding:11px;border-radius:4px;outline:none}.tools input:focus,.tools select:focus{border-color:var(--lime)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{background:transparent;color:var(--muted);border:1px solid var(--line);padding:7px 9px;border-radius:3px;font-size:10px;cursor:pointer}.filter.active{border-color:var(--lime);color:var(--lime)}
+.list{max-height:620px;overflow:auto}.egg{padding:13px 15px;border-bottom:1px solid #263033;display:grid;grid-template-columns:22px 1fr;gap:10px}.egg:hover{background:#172023}.egg input{accent-color:var(--lime);width:16px;height:16px;margin-top:3px}.egg.done .eggtitle{text-decoration:line-through;color:#80918b}.eggtitle{font-weight:800;font-size:13px}.eggmeta{font-size:10px;color:var(--cyan);margin:5px 0}.eggdesc{font-size:12px;color:var(--muted);line-height:1.5}.egg a{font-size:10px;color:var(--lime);text-decoration:none;display:inline-block;margin-top:7px}
+.progress{height:7px;background:#293235;margin:0 15px 14px;border-radius:10px;overflow:hidden}.progress div{height:100%;background:var(--lime);width:0;transition:width .25s}
+.tabs{display:flex;gap:8px;margin:0 0 16px}.tabbtn{background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:13px 18px;font-weight:900;letter-spacing:1px;cursor:pointer;border-radius:4px}.tabbtn.active{background:var(--lime);color:#10150d;border-color:var(--lime)}.tabpane[hidden]{display:none}.cargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:14px}.carcard{background:var(--panel2);border:1px solid var(--line);border-radius:6px;overflow:hidden}.carart{height:125px;display:grid;place-items:center;background:linear-gradient(145deg,#263a36,#101617);font-size:52px}.carbody{padding:13px}.carbody h3{margin:0 0 5px;font-size:14px}.carbody p{margin:0 0 10px;color:var(--muted);font-size:11px;line-height:1.5}.carbody label{font-size:10px;color:var(--lime);display:flex;align-items:center;gap:7px}.carbody input{accent-color:var(--lime)}.carfilters{display:flex;gap:8px;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}.carfilters input,.carfilters select{background:#0b1011;color:var(--text);border:1px solid var(--line);padding:10px;border-radius:4px}.carstats{padding:12px 15px;color:var(--muted);font-size:11px}.carstats strong{color:var(--lime)}@media(max-width:700px){.cargrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:430px){.cargrid{grid-template-columns:1fr}}.sectiontitle{margin:28px 0 12px;font-size:12px;letter-spacing:2px;color:var(--lime)}
+.disclaimer{color:var(--muted);font-size:11px;line-height:1.6;margin:16px 0}
+footer{padding:22px clamp(18px,5vw,70px);border-top:1px solid var(--line);color:#778580;font-size:10px;letter-spacing:1px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.cat{position:fixed;right:24px;bottom:18px;width:62px;height:62px;border:1px solid #53635b;border-radius:50%;background:#111918;cursor:pointer;z-index:5;box-shadow:0 0 25px #0009;display:grid;place-items:center}
+.cat svg{width:42px;animation:catfloat 2.8s ease-in-out infinite}@keyframes catfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.secret{position:fixed;inset:0;background:#000d;display:none;place-items:center;z-index:10;padding:20px}.secretbox{max-width:420px;width:100%;background:#121b19;border:1px solid var(--lime);padding:28px;text-align:center;box-shadow:0 0 50px #c8f13322}.secretbox h2{letter-spacing:4px;color:var(--lime)}.secretbox p{color:var(--muted);line-height:1.6}.secretbox button{margin-top:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.mapframe{height:430px}.list{max-height:480px}}@media(max-width:500px){header{align-items:flex-start;flex-direction:column}.mapframe{height:350px}.pill{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">BLA<span>SED</span></div><div class="sub">GTA VI · EASTER EGG HUNTER</div></div><div class="pill">LEONIDA FIELD DATABASE / 001</div></header>
+<section class="hero">
+<div class="eyebrow">TU ARCHIVO DE SECRETOS</div>
+<h1>NO DEJES NADA<br><span style="color:var(--lime)">SIN DESCUBRIR.</span></h1>
+<p>Explora los easter eggs conocidos de GTA VI, consulta el mapa de Leonida y lleva tu propio seguimiento. Tu progreso se guarda automáticamente en este navegador.</p>
+<div class="stats">
+<div class="stat"><strong id="total">18</strong><small>SECRETOS EN ESTA LISTA</small></div>
+<div class="stat"><strong id="completed">0</strong><small>DESCUBIERTOS</small></div>
+<div class="stat"><strong id="percent">0%</strong><small>PROGRESO</small></div>
+</div></section>
+<main>
+<div class="layout">
+<section class="panel">
+<div class="panelhead"><h2>MAPA DE LEONIDA</h2><small>MAPA INTERACTIVO</small></div>
+<div class="mapframe">
+<iframe title="Mapa interactivo de GTA VI" src="https://www.gtabase.com/gta-6/map/?feature=easter-eggs" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<div class="mapfallback" id="fallback"><h2>MAPA DE GTA VI</h2><p>El mapa externo no se ha podido cargar dentro de esta ventana. Ábrelo directamente para consultar las ubicaciones interactivas.</p><a class="btn" href="https://www.gtabase.com/gta-6/map/?feature=easter-eggs" target="_blank" rel="noopener">ABRIR MAPA REAL ↗</a></div>
+</div>
+<div class="mapnote">El mapa real se carga desde GTABase. Las posiciones y nombres pueden cambiar a medida que la comunidad verifica nuevos descubrimientos.</div>
+</section>
+<section class="panel">
+<div class="panelhead"><h2>LISTA DE HALLAZGOS</h2><small id="shown">18 RESULTADOS</small></div>
+<div class="tools">
+<input id="search" type="search" placeholder="Buscar easter egg o región...">
+<div class="filters"><button class="filter active" data-filter="all">TODOS</button><button class="filter" data-filter="pending">PENDIENTES</button><button class="filter" data-filter="done">COMPLETADOS</button></div>
+<select id="region"><option value="all">Todas las regiones</option></select>
+</div>
+<div class="progress"><div id="bar"></div></div>
+<div class="list" id="list"></div>
+</section>
+</div>
+<div class="sectiontitle">NOTAS DE INVESTIGACIÓN</div>
+<p class="disclaimer">Esta es una selección inicial de hallazgos recopilados en guías y mapas comunitarios; no es una lista oficial de Rockstar ni garantiza que cada ubicación siga igual tras una actualización. Algunos secretos tienen ubicaciones aproximadas. El mapa externo contiene su propia base de datos, que puede incluir muchos más hallazgos.</p>
+</div>
+<div class="tabpane" id="carsTab" hidden>
+<section class="panel">
+<div class="panelhead"><h2>GARAJE DE LEONIDA</h2><small>COLECCIÓN PERSONAL</small></div>
+<div class="carstats">Vehículos marcados: <strong id="carCount">0</strong> / <strong id="carTotal">12</strong> · Marca los que ya has encontrado o quieres conseguir.</div>
+<div class="carfilters">
+<input id="carSearch" type="search" placeholder="Buscar vehículo o categoría...">
+<select id="carType"><option value="all">Todas las categorías</option><option>Deportivo</option><option>Muscle</option><option>Clásico</option><option>Todo terreno</option><option>Moto</option><option>Acuático</option></select>
+</div>
+<div class="cargrid" id="carGrid"></div>
+</section>
+<p class="disclaimer">Garaje de seguimiento: categorías y diseños de referencia para organizar tus vehículos favoritos. No es una lista oficial ni confirma nombres o modelos definitivos de GTA VI.</p>
+</div>
+</main>
+<footer><span>BLASED FIELD OPERATIONS</span><span>PROGRESO GUARDADO EN ESTE DISPOSITIVO · NO OFICIAL</span></footer>
+<button class="cat" id="cat" aria-label="Secreto oculto">
+<svg viewBox="0 0 100 100" fill="#050807" stroke="#c8f169" stroke-width="3" stroke-linejoin="round"><path d="M18 42 13 13 38 29Q50 23 62 29L87 13 82 44Q94 59 83 77Q70 91 50 88Q27 90 17 74Q7 57 18 42Z"/><path d="M35 55h7m22 0h7" stroke="#c8f169" stroke-width="5" stroke-linecap="round"/><path d="M46 67q4 5 8 0" fill="none"/><path d="M24 64 7 61m18 10-17 4m68-11 17-3m-17 13 17 4" fill="none"/></svg>
+</button>
+<div class="secret" id="secret"><div class="secretbox"><div style="font-size:42px">🐈‍⬛</div><div class="eyebrow">SECRET DISCOVERED</div><h2>BLASED</h2><p>Has encontrado al vigilante de Leonida. El gato negro conoce todos los rincones… pero este secreto solo pertenece a BLASED.</p><button class="btn" id="close">VOLVER AL MAPA</button></div></div>
+<script>
+const eggs=[
+["Gato fantasma de Grayson","Lummox County","Un gato negro aparece en distintos puntos. Síguelo hasta el cementerio de mascotas.","https://www.leonidamapa.com/easter-eggs"],
+["Encuentro con el gato fantasma","Draper Island","Otro avistamiento de un gato negro que desaparece durante el recorrido.","https://www.gtabase.com/gta-6/map/?feature=easter-eggs"],
+["El barco de Michael","Key Lento","Un barco relacionado con Michael De Santa y un recuerdo de GTA V.","https://www.gtabase.com/gta-6/map/?feature=easter-eggs"],
+["Sombrero de Arthur Morgan","Port Gellhorn","Un guiño a Red Dead Redemption: el sombrero de Arthur aparece en una venta de garaje.","https://www.gtaculture.com/es/guides/gta-6-easter-eggs"],
+["Coche de Fast & Furious","Vespucci Island","Un coche que recuerda al vehículo de Brian O'Conner.","https://www.gta.guide/gta-6/guides/gta-6-easter-eggs"],
+["Perro en moto acuática","Gambit Bay","Un perro protagoniza una escena inesperada sobre una moto acuática.","https://www.gtaculture.com/es/guides/gta-6-easter-eggs"],
+["El Kraken","Gloriana Key","Una enorme criatura marina aparece junto a un barco hundido en el fondo del mar.","https://www.gta.guide/gta-6/guides/gta-6-easter-eggs"],
+["Cangrejo gigante","Pelican Valley","Un secreto relacionado con un cangrejo de tamaño descomunal.","https://www.gta.guide/gta-6/guides/gta-6-easter-eggs"],
+["Nido con huevo de Pascua","Vice-Dale County","Un huevo escondido en un nido, localizado al sur del condado.","https://www.gtajuego.com/gta-6/secretos/"],
+["Guiño a las Tortugas Ninja","Lummox County","Un desagüe con detalles que recuerdan a las Tortugas Ninja.","https://www.leonidamapa.com/easter-eggs"],
+["Fantasma de La Llorona","Lummox County","Un encuentro paranormal reportado en las carreteras del condado.","https://www.leonidamapa.com/easter-eggs"],
+["Ovni","Kelly County","Un avistamiento misterioso relacionado con objetos voladores no identificados.","https://www.gtajuego.com/gta-6/secretos/"],
+["Bigfoot / Skunk Ape","Grassrivers","Una referencia a la leyenda del simio de los pantanos de Florida.","https://www.gta.guide/gta-6/guides/gta-6-easter-eggs"],
+["Edificio de Dexter","Washington Island","Un edificio que hace referencia a la serie de televisión Dexter.","https://www.gta.guide/gta-6/guides/gta-6-easter-eggs"],
+["Portal de Vice City 2002","Vice City","Un secreto que conecta con la época de Vice City y Tommy Vercetti.","https://www.gtaculture.com/es/guides/gta-6-easter-eggs"],
+["Garaje de flamencos","Key Lento","Un garaje decorado con flamencos y convertido en un escondite peculiar.","https://www.gtabase.com/gta-6/map/?feature=easter-eggs"],
+["Grafiti del Leviatán","Southwind","Un grafiti que habla de una criatura misteriosa que viviría en Leonida.","https://www.gtabase.com/gta-6/map/?feature=easter-eggs"],
+["Torre de vigilancia de Moreau","Lummox County","Una torre abandonada vinculada a uno de los misterios de Mount Kalaga.","https://www.leonidamapa.com/easter-eggs"]
+];
+const key="blased_gta6_progress_v1";let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+let filter="all";
+const list=document.getElementById("list"),search=document.getElementById("search"),region=document.getElementById("region");
+[...new Set(eggs.map(x=>x[1]))].sort().forEach(r=>{let o=document.createElement("option");o.value=r;o.textContent=r;region.append(o)});
+function render(){
+ const q=search.value.toLowerCase(),r=region.value;
+ const shown=eggs.map((e,i)=>({...{e,i},done:!!saved[i]})).filter(x=>(filter==="all"||(filter==="done"&&x.done)||(filter==="pending"&&!x.done))&&(r==="all"||x.e[1]===r)&&x.e.slice(0,3).join(" ").toLowerCase().includes(q));
+ list.innerHTML="";
+ shown.forEach(({e,i,done})=>{const el=document.createElement("article");el.className="egg"+(done?" done":"");el.innerHTML=`<input type="checkbox" aria-label="Marcar ${e[0]} como completado" ${done?"checked":""}><div><div class="eggtitle"></div><div class="eggmeta"></div><div class="eggdesc"></div><a target="_blank" rel="noopener" href="${e[3]}">CONSULTAR MAPA / GUÍA ↗</a></div>`;el.querySelector(".eggtitle").textContent=e[0];el.querySelector(".eggmeta").textContent=e[1].toUpperCase();el.querySelector(".eggdesc").textContent=e[2];el.querySelector("input").addEventListener("change",ev=>{saved[i]=ev.target.checked;if(!ev.target.checked)delete saved[i];localStorage.setItem(key,JSON.stringify(saved));render()});list.append(el)});
+ const count=eggs.filter((e,i)=>saved[i]).length,pct=Math.round(count/eggs.length*100);
+ document.getElementById("total").textContent=eggs.length;document.getElementById("completed").textContent=count;document.getElementById("percent").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";document.getElementById("shown").textContent=shown.length+" RESULTADOS";
+}
+search.addEventListener("input",render);region.addEventListener("change",render);
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render()}));
+document.getElementById("cat").addEventListener("click",()=>document.getElementById("secret").style.display="grid");
+document.getElementById("close").addEventListener("click",()=>document.getElementById("secret").style.display="none");
+document.getElementById("secret").addEventListener("click",e=>{if(e.target.id==="secret")e.currentTarget.style.display="none"});
+render();
+document.querySelectorAll(".tabbtn").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".tabbtn").forEach(b=>b.classList.toggle("active",b===btn));
+ document.querySelectorAll(".tabpane").forEach(p=>p.hidden=p.id!==btn.dataset.tab);
+}));
+const cars=[
+["Superdeportivo","Deportivo","🏎️","Para buscar por Vice City: deportivos bajos, rápidos y llamativos."],
+["Coupé deportivo","Deportivo","🚘","Un coche elegante para pasear por la ciudad."],
+["Muscle clásico","Muscle","🚗","V8 americano, carrocería ancha y estilo retro."],
+["Muscle moderno","Muscle","🏁","Potencia y aspecto agresivo para las carreteras."],
+["Clásico descapotable","Clásico","🚙","Un clásico para recorrer la costa."],
+["Berlina clásica","Clásico","🚖","Estilo vintage y conducción tranquila."],
+["Todoterreno 4x4","Todo terreno","🚙","Para explorar caminos de tierra y zonas rurales."],
+["Pick-up","Todo terreno","🛻","Vehículo práctico para los pantanos y el campo."],
+["Moto deportiva","Moto","🏍️","Ligera y rápida para moverte por Vice City."],
+["Chopper","Moto","🏍️","Moto custom de estilo americano."],
+["Lancha rápida","Acuático","🚤","Para explorar la costa y los canales."],
+["Moto de agua","Acuático","🌊","Para recorrer el agua a toda velocidad."]
+];
+const carKey="blased_gta6_garage_v1";let owned={};try{owned=JSON.parse(localStorage.getItem(carKey)||"{}")}catch(e){}
+const carGrid=document.getElementById("carGrid");
+function renderCars(){
+ const q=document.getElementById("carSearch").value.toLowerCase(),t=document.getElementById("carType").value;
+ carGrid.innerHTML="";
+ cars.forEach((c,i)=>{
+  if((t!=="all"&&c[1]!==t)||!c.join(" ").toLowerCase().includes(q))return;
+  const card=document.createElement("article");card.className="carcard";
+  card.innerHTML=`<div class="carart">${c[2]}</div><div class="carbody"><h3></h3><p></p><label><input type="checkbox" ${owned[i]?"checked":""}> MARCAR EN MI GARAJE</label></div>`;
+  card.querySelector("h3").textContent=c[0];card.querySelector("p").textContent=c[3];
+  card.querySelector("input").addEventListener("change",ev=>{owned[i]=ev.target.checked;if(!ev.target.checked)delete owned[i];localStorage.setItem(carKey,JSON.stringify(owned));updateCarCount()});
+  carGrid.append(card);
+ });
+ updateCarCount();
+}
+function updateCarCount(){document.getElementById("carCount").textContent=cars.filter((c,i)=>owned[i]).length;document.getElementById("carTotal").textContent=cars.length}
+document.getElementById("carSearch").addEventListener("input",renderCars);
+document.getElementById("carType").addEventListener("change",renderCars);
+renderCars();
+</script>
+</body></html>
